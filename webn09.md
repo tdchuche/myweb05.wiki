@@ -63,3 +63,12 @@ Output is rendered correctly in the browser.
 # Sprint Meeting 3: <Module & Review> 
 
 # User Strong 5: Route
+
+## Route Introduction
+
+Điều khiển / định tuyến bộ điều khiển (Controller) thực hiện gửi dữ liệu (Model) ra bộ hiển hiển thị (View).
+
+## Code
+
+
+

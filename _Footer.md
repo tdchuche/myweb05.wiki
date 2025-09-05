@@ -20,23 +20,3 @@ Route::get('/test', 'App\Http\Controllers\test@index');
 Route::get('/admin', 'App\Http\Controllers\AdminController@index');
 Route::get('/admin/dashboard', 'App\Http\Controllers\AdminController@dashboard');
 Route::get('/admin/users', 'App\Http\Controllers\AdminController@users');
-User Strong 6: Controllers
-Nội dung
--Controller là lớp (class) dùng để xử lý yêu cầu (request) từ người dùng.
-
--Trong Laravel: Controller thường đặt trong thư mục app/Http/Controllers
-
-code
-
-namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
-class AdminController extends Controller
-{
-    public function index() {
-        return view('admin.index');
-    }
-}
-User Strong 7: View
-View là phần giao diện hiển thị cho người dùng.
-Trong Laravel, Views thường nằm trong thư mục resources/views.

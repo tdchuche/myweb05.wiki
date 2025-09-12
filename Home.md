@@ -124,5 +124,19 @@ Trong Laravel, view được viết bằng Blade Template (có cú pháp mở r�
 2 Cấu trúc thư mục
 /resources/views/ Ví dụ: resources/views/medical/index.blade.php
 
+#Sprint 4: ORM
+#User Story 7: Model Database
+
+Database: nơi lưu trữ dữ liệu
+Model: là lớp(class) dùng để đại diện cho một bảng trong database
+
+ class Student extends Model
+{
+    public $fillable = [
+        'studentID',
+        'studentName',
+        'studentAddress',
+    ];
+}
 
 

@@ -144,4 +144,5 @@ Model: là lớp(class) dùng để đại diện cho một bảng trong databas
     ];
 }
 ```
-
+# User Story 8 ORM
+# User Story 9 CRUD

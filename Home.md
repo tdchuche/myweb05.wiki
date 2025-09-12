@@ -128,6 +128,7 @@ Trong Laravel, view được viết bằng Blade Template (có cú pháp mở r�
 # User Story 7: Model Database
 
 Database: nơi lưu trữ dữ liệu
+
 Model: là lớp(class) dùng để đại diện cho một bảng trong database
 ```
  class Student extends Model

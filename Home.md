@@ -114,3 +114,72 @@ class PermissionController extends Controller
     }
 }
 
+# User Story 6: View
+
+1 Khái niệm
+View là phần giao diện người dùng — nơi hiển thị dữ liệu đã xử lý từ controller.
+
+Trong Laravel, view được viết bằng Blade Template (có cú pháp mở rộng từ HTML + PHP).
+
+2 Cấu trúc thư mục
+/resources/views/ Ví dụ: resources/views/medical/index.blade.php
+
+3 Hiển thị dữ liệu từ controller
+
+Ví dụ controller:
+
+return view('medical.index', ['records' => $records]);
+
+View nhận được biến $records và hiển thị:
+
+<h1>Hồ sơ y tế của bạn</h1>
+
+@foreach($records as $record)
+    <div>
+        <p>Ngày tạo: {{ $record->created_at }}</p>
+        <p>Hash IPFS: {{ $record->ipfs_hash }}</p>
+    </div>
+@endforeach
+
+4 Tái sử dụng layout
+
+Laravel hỗ trợ layout (master page):
+
+<!-- layout.blade.php -->
+<html>
+  <body>
+    <header>@yield('header')</header>
+    <main>@yield('content')</main>
+  </body>
+</html>
+<!-- index.blade.php -->
+@extends('layout')
+
+@section('header')
+    <h2>Xin chào, {{ Auth::user()->name }}</h2>
+@endsection
+
+@section('content')
+    <p>Danh sách hồ sơ y tế</p>
+    <!-- Hiển thị hồ sơ -->
+@endsection
+
+5 Giao tiếp ajax ( nâng cao )
+
+Kết hợp Vue.js hoặc jQuery để làm view động hơn (hiện đại hơn):
+
+<button onclick="loadData()">Xem hồ sơ</button>
+<div id="result"></div>
+
+<script>
+function loadData() {
+    fetch('/api/medical-records')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('result').innerText = JSON.stringify(data);
+        });
+}
+</script>
+
+
+

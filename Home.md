@@ -122,8 +122,12 @@ View là phần giao diện người dùng — nơi hiển thị dữ liệu đ�
 Trong Laravel, view được viết bằng Blade Template (có cú pháp mở rộng từ HTML + PHP).
 
 2 Cấu trúc thư mục
-/resources/views/ Ví dụ: resources/views/medical/index.blade.php
+/resources/views/ 
 
+Ví dụ:
+```
+ resources/views/medical/index.blade.php
+```
 # Sprint 4: ORM
 # User Story 7: Model Database
 

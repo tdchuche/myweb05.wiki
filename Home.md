@@ -125,7 +125,6 @@ Trong Laravel, view được viết bằng Blade Template (có cú pháp mở r�
 /resources/views/ Ví dụ: resources/views/medical/index.blade.php
 
 3 Hiển thị dữ liệu từ controller
-
 Ví dụ controller:
 
 return view('medical.index', ['records' => $records]);
@@ -142,7 +141,6 @@ View nhận được biến $records và hiển thị:
 @endforeach
 
 4 Tái sử dụng layout
-
 Laravel hỗ trợ layout (master page):
 
 <!-- layout.blade.php -->
@@ -165,7 +163,6 @@ Laravel hỗ trợ layout (master page):
 @endsection
 
 5 Giao tiếp ajax ( nâng cao )
-
 Kết hợp Vue.js hoặc jQuery để làm view động hơn (hiện đại hơn):
 
 <button onclick="loadData()">Xem hồ sơ</button>
@@ -182,4 +179,3 @@ function loadData() {
 </script>
 
 
-[[text](url)](https://github.com/Minh292/myWebN09/wiki/Sprint-Review-1:#user-story-6--view)

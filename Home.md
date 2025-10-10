@@ -145,4 +145,56 @@ Model: là lớp(class) dùng để đại diện cho một bảng trong databas
 }
 ```
 # User Story 8: ORM
+I. What it is?
+1. Định nghĩa
+Model là lớp (class) hoặc thành phần đại diện cho dữ liệu và các quy tắc xử lý dữ liệu trong hệ thống. Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn dữ liệu khác (API, file…). Đại diện cho 1 bảng trong cơ sở dữ liệu và tương tác với các bảng dữ liệu đó với phương thức Eloquent /EF / Hiberate/ Manual. image
+
+2. Vai trò
+Quản lý dữ liệu của ứng dụng.
+Giao tiếp với CSDL: đọc, ghi, cập nhật, xóa bản ghi.
+Định nghĩa mối quan hệ giữa các bảng dữ liệu (quan hệ 1-1, 1-n, n-n).
+Chứa business logic (quy tắc nghiệp vụ) liên quan đến dữ liệu.
+3. Đặc điểm
+Tách biệt hoàn toàn với giao diện (View) và điều khiển (Controller).
+Giúp ứng dụng dễ bảo trì, mở rộng và tái sử dụng.
+Dữ liệu và logic xử lý nằm tập trung trong Model, giúp Controller nhẹ hơn.
+II. Code
+StudentModel.php php artisan make:model StudentModel
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class StudentModel extends Model
+{
+    protected $table = 'students';
+    protected $primaryKey = 'id';
+    public $fillable = [
+        'name',
+        'age',
+    ];
+}
+DiemthiModel.php php artisan make:model DiemthiModel
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class DiemthiModel extends Model
+{
+    protected $table = 'diemthi';
+    protected $primaryKey = 'id';
+    public $fillable = [
+        'student_id',
+        'subject',
+        'score',
+    ];
+
+    public function student()
+    {
+        return $this->belongsTo(StudentModel::class, 'student_id');
+    }
+}
 # User Story 9: CRUD

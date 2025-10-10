@@ -264,9 +264,9 @@ Student::Create(
         );
 ```
 
-#Sprint Meeting 7:
+# Sprint Meeting 7:
 
-#User story 14. Restful API (GET)
+# User story 14: Restful API (GET)
 
 Miêu tả (What it is)
 GET là một trong các phương thức HTTP được sử dụng trong RESTful API.
@@ -275,7 +275,7 @@ Ví dụ: Khi bạn gọi một API GET để lấy danh sách người dùng, s
 Code
 Demo
 
-#User story 15. Restful API (POST)
+# User story 15: Restful API (POST)
 
 Miêu tả (What it is)
 POST là một trong các phương thức HTTP quan trọng trong RESTful API, chủ yếu dùng để gửi dữ liệu lên server và yêu cầu server thực hiện một hành động nào đó, thường là tạo mới tài nguyên (thêm dữ liệu vào cơ sở dữ liệu).

@@ -207,5 +207,14 @@ I. What is it?
 Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành class: Class (Model) - Table (Database) Mapping
 
 Giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần:
+#### 2.Code
 ```
-image
+php artisan key:generate
+php artisan migrate
+php artisan db:seed
+```
+    1.Student Model Class Student extends Model {
+}
+```
+php artisan key:generate
+```

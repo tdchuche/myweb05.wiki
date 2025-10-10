@@ -263,14 +263,19 @@ Student::Create(
             ]
         );
 ```
-#Sprint Meeting :
+
+#Sprint Meeting 7:
+
 #User story 14. Restful API (GET)
+
 Miêu tả (What it is)
 GET là một trong các phương thức HTTP được sử dụng trong RESTful API.
 Mục đích của phương thức GET là lấy hoặc truy vấn dữ liệu từ một tài nguyên mà không thay đổi trạng thái của nó.
 Ví dụ: Khi bạn gọi một API GET để lấy danh sách người dùng, server sẽ trả về một danh sách các đối tượng người dùng mà không thay đổi bất kỳ dữ liệu nào trên server.
 Code
 Demo
+
 #User story 15. Restful API (POST)
+
 Miêu tả (What it is)
 POST là một trong các phương thức HTTP quan trọng trong RESTful API, chủ yếu dùng để gửi dữ liệu lên server và yêu cầu server thực hiện một hành động nào đó, thường là tạo mới tài nguyên (thêm dữ liệu vào cơ sở dữ liệu).

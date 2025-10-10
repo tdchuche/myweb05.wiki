@@ -159,6 +159,7 @@ Tách biệt hoàn toàn với giao diện (View) và điều khiển (Controlle
 Giúp ứng dụng dễ bảo trì, mở rộng và tái sử dụng.
 Dữ liệu và logic xử lý nằm tập trung trong Model, giúp Controller nhẹ hơn.
 II. Code
+```
 StudentModel.php php artisan make:model StudentModel
 <?php
 
@@ -197,4 +198,5 @@ class DiemthiModel extends Model
         return $this->belongsTo(StudentModel::class, 'student_id');
     }
 }
+```
 # User Story 9: CRUD

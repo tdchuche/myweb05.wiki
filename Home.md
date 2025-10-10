@@ -213,7 +213,7 @@ php artisan key:generate
 php artisan migrate
 php artisan db:seed
 ```
-    1.Student Model Class Student extends Model {
+ Student Model Class Student extends Model {
 }
 ```
 php artisan key:generate

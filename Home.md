@@ -176,6 +176,8 @@ class StudentModel extends Model
         'age',
     ];
 }
+```
+```
 DiemthiModel.php php artisan make:model DiemthiModel
 <?php
 
@@ -200,3 +202,10 @@ class DiemthiModel extends Model
 }
 ```
 # User Story 9: CRUD
+I. What is it?
+1. Định nghĩa
+Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành class: Class (Model) - Table (Database) Mapping
+
+Giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần:
+```
+image

@@ -239,7 +239,7 @@ down
 ```
 php artisan migrate
 ```
-cho du lieu vao trong DatabaseSeeder
+cho dữ liệu vào trong DatabaseSeeder
 tiếp đến
 ```
 php artisan db:seed

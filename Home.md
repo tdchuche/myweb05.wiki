@@ -1,8 +1,11 @@
-# Sprint Meeting 1
+# Sprint Meeting 1:
+
+- Review user stories of Sprint on 22 August 2025
+- OK
 
 # Sprint Meeting 2:
 
-# User Story 1: PHP Syntax
+## User Story 1: PHP Syntax
 
 As a beginner PHP learner
 I want to know that a PHP script always starts with <?php and ends with ?>
@@ -16,7 +19,27 @@ PHP code must end with ?> tag (nếu cần, với file PHP thuần có thể b�
 
 Code runs without syntax error in PHP interpreter.
 
-# User Story 2: PHP Programming Control
+```
+$duong = "Duong";
+        echo $duong . "<br>";
+
+        $age = 19;
+        if ($age > 18) {    
+            echo "Du tuoi bau cu<br>";
+        } else {
+            echo "Khong du tuoi<br>";
+        }
+
+        $a = 5;
+        $b = 10;
+        $sum = $a + $b;
+        echo "sum = $sum<br>";
+```
+<img width="513" height="162" alt="Screenshot 2025-10-16 at 12 57 31 PM" src="https://github.com/user-attachments/assets/d49196be-abfd-4064-a136-9dde3768689b" />
+
+
+
+## User Story 2: PHP Programming Control
 
 As a PHP programmer
 I want to use programming control structures like if, else, switch, for, while, and foreach
@@ -30,7 +53,41 @@ Developer can iterate through collections with for, while, foreach.
 
 Control structures execute correctly and produce expected output.
 
-# User Story 3: Methods in PHP
+```
+class Test extends Controller
+{
+    public function index()
+    {
+        $age = 20;
+        $output = '';
+
+        // If - else
+        if ($age >= 18) {
+            $output .= "Bạn đã đủ tuổi trưởng thành.";
+        } else {
+            $output .= "Bạn chưa đủ tuổi.";
+        }
+
+        $output .= "<br>Số từ 1 đến 5: ";
+        for ($i = 1; $i <= 5; $i++) {
+            $output .= $i . " ";
+        }
+
+        $colors = ["Đỏ", "Xanh", "Vàng"];
+        $output .= "<br>Màu sắc: ";
+        foreach ($colors as $color) {
+            $output .= $color . " ";
+        }
+
+        return $output;
+    }
+}
+```
+
+<img width="536" height="190" alt="Screenshot 2025-10-16 at 12 59 45 PM" src="https://github.com/user-attachments/assets/125d53e4-8812-439b-bf7d-dbbf36697580" />
+
+
+## User Story 3: Methods in PHP
 
 As a PHP developer
 I want to define and use functions/methods in my code
@@ -43,6 +100,58 @@ Functions can be defined using function keyword.
 Functions accept parameters and return values correctly.
 
 Functions can be reused multiple times within the program.
+
+```
+class Test extends Controller
+{
+    public function index()
+    {
+        $age = 20;
+        $output = '';
+
+        // If - else
+        if ($age >= 18) {
+            $output .= "Bạn đã đủ tuổi trưởng thành.<br>";
+        } else {
+            $output .= "Bạn chưa đủ tuổi.<br>";
+        }
+
+        // Vòng lặp for
+        $output .= "Số từ 1 đến 5: ";
+        for ($i = 1; $i <= 5; $i++) {
+            $output .= $i . " ";
+        }
+        $output .= "<br>";
+
+        // Foreach
+        $colors = ["Đỏ", "Xanh", "Vàng"];
+        $output .= "Màu sắc: ";
+        foreach ($colors as $color) {
+            $output .= $color . " ";
+        }
+        $output .= "<br>";
+
+        // Dùng Calculator
+        $calc = new Calculator();
+        $output .= "5 + 3 = " . $calc->add(5, 3) . "<br>";
+        $output .= "5 - 3 = " . $calc->subtract(5, 3);
+
+        return $output;
+    }
+}
+
+class Calculator {
+    public function add($a, $b) {
+        return $a + $b;
+    }
+
+    public function subtract($a, $b) {
+        return $a - $b;
+    }
+}
+```
+<img width="635" height="245" alt="Screenshot 2025-10-16 at 9 13 07 AM" src="https://github.com/user-attachments/assets/381a3f2b-64bc-498c-8b32-a4170c55136c" />
+
 
 # User Story 4: PHP in Web Application Development
 
@@ -62,220 +171,578 @@ Output is rendered correctly in the browser.
 
 # Sprint Meeting 3: <Module & Review> 
 
-# User Strong 5: Route
-Route Introduction
+## User Strong 5: Route 
 
-Điều khiển / định tuyến bộ điều khiển (Contreller) thực hiện gửi dữ liệu ( Model) ra bộ hiển thị (view)
+### Nội dung:
 
-Khái niệm
+- Route (định tuyến): là cách ánh xạ (mapping) một URL tới một hàm xử lý (controller/action) trong ứng dụng web.
 
-Controller là nơi xử lý logic giữa Route và View (hoặc Model).
-Nhận request từ người dùng → xử lý → trả về response (HTML, JSON…).
-Theo chuẩn OOP, Controller nên gọn, chia nhỏ logic ra các lớp Service nếu cần.
+- Trong PHP thuần: bạn có thể kiểm tra $_SERVER['REQUEST_URI'] và xử lý theo URL.
 
-Luồng cơ bản
+- Trong Laravel (PHP framework): có sẵn hệ thống định tuyến mạnh mẽ để map URL → Controller/Closure.
 
-Route → Controller → Model → View
+<img width="960" height="1280" alt="485910221-7b483c8e-1ab5-408e-8b86-efc4c5222d91" src="https://github.com/user-attachments/assets/50a44fa0-67da-4fc8-933b-1eca6207fbb9" />
 
-#Minh họa controller đặc sắc:
 
-Chức năng: Bệnh nhân cấp quyền truy cập hồ sơ y tế cho bác sĩ
+### code:
+route/wep.php
+```
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\SearchController;
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Đăng nhập / đăng ký
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Quản lý sản phẩm
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/{id}', [ProductController::class, 'detail'])->name('products.detail');
+Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->name('products.edit');
+Route::post('/products/{id}', [ProductController::class, 'update'])->name('products.update');
+
+// Giỏ hàng
+Route::get('/cart', [CartController::class, 'index'])->name('cart');
+Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+
+// Trang admin
+Route::middleware(['auth', 'userAccess:admin'])->group(function () {
+    Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/products', [AdminController::class, 'manageProducts'])->name('admin.products');
+});
+
+// Tìm kiếm
+Route::get('/search', [SearchController::class, 'search'])->name('search');
+
+```
+
+## User Strong 6: Controllers
+
+### Nội dung
+
+-Controller là lớp (class) dùng để xử lý yêu cầu (request) từ người dùng.
+
+-Trong Laravel: Controller thường đặt trong thư mục app/Http/Controllers
+
+### code
+Http/Controllers/HomeController.php
+
+```
+<?php
 
 namespace App\Http\Controllers;
 
-use App\Models\MedicalRecord;
-use App\Models\Permission;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Product; // Import model Product
 
-class PermissionController extends Controller
+
+class HomeController extends Controller
 {
-    public function grantAccess(Request $request)
-    {
-        $request->validate([
-            'record_id' => 'required|exists:medical_records,id',
-            'doctor_id' => 'required|exists:users,id',
-        ]);
 
-        // Kiểm tra xem hồ sơ này có thuộc về bệnh nhân đang đăng nhập không
-        $record = MedicalRecord::where('id', $request->record_id)
-                               ->where('user_id', Auth::id())
-                               ->firstOrFail();
+    public function __construct(){
+        $this->middleware('auth');
+    }
+    public function index(){
+        // return view('home');
 
-        // Tạo quyền truy cập mới
-        Permission::create([
-            'medical_record_id' => $record->id,
-            'user_id'           => $request->doctor_id,
-            'permission_level'  => 'read', // có thể mở rộng thành 'write', 'full',...
-            'granted_at'        => now(),
-        ]);
+         // Lấy tất cả sản phẩm từ database, sắp xếp theo ngày tạo mới nhất
+         $products = Product::orderBy('created_at', 'DESC')->get();
 
-        return redirect()->back()->with('success', 'Đã cấp quyền cho bác sĩ.');
+         // Trả về view 'home' với danh sách sản phẩm
+         return view('home', compact('products'));
+    }
+
+    public function adminHome(){
+        return view('dashboard');
     }
 }
 
-# User Story 6: View
-
-1 Khái niệm
-View là phần giao diện người dùng — nơi hiển thị dữ liệu đã xử lý từ controller.
-
-Trong Laravel, view được viết bằng Blade Template (có cú pháp mở rộng từ HTML + PHP).
-
-2 Cấu trúc thư mục
-/resources/views/ 
-
-Ví dụ:
 ```
- resources/views/medical/index.blade.php
-```
-# Sprint 4: ORM
-# User Story 7: Model Database
 
-Database: nơi lưu trữ dữ liệu
+## User Strong 7: View
+- View là phần giao diện hiển thị cho người dùng.
+- Trong Laravel, Views thường nằm trong thư mục resources/views.
 
-Model: là lớp(class) dùng để đại diện cho một bảng trong database
+### code:
+home.blade.php
 ```
- class Student extends Model
-{
-    public $fillable = [
-        'studentID',
-        'studentName',
-        'studentAddress',
-    ];
-}
-```
-# User Story 8: ORM
-I. What it is?
-1. Định nghĩa
-Model là lớp (class) hoặc thành phần đại diện cho dữ liệu và các quy tắc xử lý dữ liệu trong hệ thống. Nó chịu trách nhiệm làm việc với cơ sở dữ liệu hoặc nguồn dữ liệu khác (API, file…). Đại diện cho 1 bảng trong cơ sở dữ liệu và tương tác với các bảng dữ liệu đó với phương thức Eloquent /EF / Hiberate/ Manual. image
+@extends('layouts.user')
 
-2. Vai trò
-Quản lý dữ liệu của ứng dụng.
-Giao tiếp với CSDL: đọc, ghi, cập nhật, xóa bản ghi.
-Định nghĩa mối quan hệ giữa các bảng dữ liệu (quan hệ 1-1, 1-n, n-n).
-Chứa business logic (quy tắc nghiệp vụ) liên quan đến dữ liệu.
-3. Đặc điểm
-Tách biệt hoàn toàn với giao diện (View) và điều khiển (Controller).
-Giúp ứng dụng dễ bảo trì, mở rộng và tái sử dụng.
-Dữ liệu và logic xử lý nằm tập trung trong Model, giúp Controller nhẹ hơn.
-II. Code
-```
-StudentModel.php php artisan make:model StudentModel
-<?php
+@section('title', 'Home')
 
-namespace App\Models;
+<link rel="stylesheet" href="{{ asset('css/home.css') }}">
 
-use Illuminate\Database\Eloquent\Model;
+@section('contents')
 
-class StudentModel extends Model
-{
-    protected $table = 'students';
-    protected $primaryKey = 'id';
-    public $fillable = [
-        'name',
-        'age',
-    ];
-}
-```
-```
-DiemthiModel.php php artisan make:model DiemthiModel
-<?php
+<main class="container">
+    @if(isset($query))
+        <h2 class="text-lg font-semibold mb-4">Kết quả tìm kiếm cho: "{{ $query }}"</h2>
+    @endif
 
-namespace App\Models;
+    <div class="product-grid">
+        @if($products->count() > 0)
+            @foreach($products as $product)
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="{{ asset('storage/' . $product->image_url) }}" alt="{{ $product->title }}" class="product-image">
+                    </div>
 
-use Illuminate\Database\Eloquent\Model;
-
-class DiemthiModel extends Model
-{
-    protected $table = 'diemthi';
-    protected $primaryKey = 'id';
-    public $fillable = [
-        'student_id',
-        'subject',
-        'score',
-    ];
-
-    public function student()
-    {
-        return $this->belongsTo(StudentModel::class, 'student_id');
-    }
-}
-```
-# User Story 9: CRUD
-I. What is it?
-1. Định nghĩa
-Là kỹ thuật ánh xạ bảng trong cơ sở dữ liệu quan hệ thành class: Class (Model) - Table (Database) Mapping
-
-Giúp thao tác dữ liệu bằng cú pháp hướng đối tượng thay vì viết SQL thuần:
-#### 2.Code
-```
-php artisan key:generate
-php artisan migrate
-php artisan db:seed
-```
- Student Model Class Student extends Model {
-}
-```
-php artisan key:generate
-```
-students_table
-```
-php artisan make:migration create_students_table
-
-public function up(): void
-    {
-        Schema::create('cups', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-            $table ->string('name');
-            $table -> string('describe');
+                    <div class="product-content">
+                        <h2 class="product-title">{{ $product->title }}</h2>
+                        <p class="product-price">{{ number_format($product->price, 0, ',', '.') }} VNĐ</p>
+                        <div class="product-actions">
+                            <a href="{{ route('product.detail', ['id' => $product->id]) }}" class="btn-detail">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>  
+                            <button type="submit" class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>        
+                        
+                            
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        @else
+            <p class="no-products">Không tìm thấy sản phẩm nào.</p>
+        @endif
+    </div>
+</main>
+<script>
+    function addToCart(productId) {
+        fetch(`/cart/add/${productId}`, { method: 'POST', headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' } })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                updateCartUI();
+                alert('Sản phẩm đã được thêm vào giỏ hàng!');
+            }
         });
     }
-```
-2 methods:
 
-up
-down
+    function updateCart(formElement) {
+    let formData = new FormData(formElement);
+    let actionUrl = formElement.action;
+
+    fetch(actionUrl, {
+        method: "POST",
+        body: formData,
+        headers: { "X-CSRF-TOKEN": '{{ csrf_token() }}' }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            updateCartUI();
+            setTimeout(() => { Alpine.store('cart').openCart = true; }, 100);
+        }
+    });
+}
+
+</script>
+
+@endsection
 ```
+
+# Sprint Meeting 4: ORM
+
+## User Story 8: Model Database
+
+- Model database chính là một class (lớp) trong code:
+
+- Đại diện cho một bảng trong cơ sở dữ liệu.
+
+- Mỗi object (instance) của model tương ứng với một dòng (record/row) trong bảng.
+
+- Giúp bạn làm việc với dữ liệu không cần viết SQL trực tiếp, mà dùng cú pháp hướng đối tượng.
+```
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Product extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'title',
+        'price',
+        'image_url'
+    ];
+}
+```
+Table: product(title, price, image_url).
+
+## User Story 9:
+```
+php artisan key:generate
 php artisan migrate
-```
-cho dữ liệu vào trong DatabaseSeeder
-tiếp đến
-```
 php artisan db:seed
 ```
-Data:
-```
-Student::Create(
-            [
-                'studentID' => 's01',
-                'studentName' => 'Nguyen Mai',
-                'studentAddress' => 'Hanoi',
+<img width="503" height="187" alt="Screenshot 2025-10-16 at 2 03 44 PM" src="https://github.com/user-attachments/assets/a83d147a-f121-491c-9861-252aba497aaf" />
 
+## User story 10: CURD
+Định nghĩa CRUD là viết tắt của bốn thao tác cơ bản khi làm việc với cơ sở dữ liệu hoặc một hệ thống lưu trữ dữ liệu:
++ C – Create: Tạo mới (ví dụ: thêm bản ghi vào bảng, thêm người dùng mới).
++ R – Read: Đọc, truy vấn dữ liệu (ví dụ: lấy danh sách sinh viên từ bảng).
++ U – Update: Cập nhật, chỉnh sửa dữ liệu đã có (ví dụ: đổi tên sinh viên có id = 05 từ "Nam" thành "Minh").
++ D – Delete: Xóa dữ liệu (ví dụ: xóa sinh viên có ID = 5).
 
-            ],
-            [
-                'studentID' => 's02',
-                'studentName' => 'Tran Van',
-                'studentAddress' => 'Ho Chi Minh',
-
-
-            ]
-        );
-```
-
-# Sprint Meeting 7:
-
-# User story 14: Restful API (GET)
-
-Miêu tả (What it is)
-GET là một trong các phương thức HTTP được sử dụng trong RESTful API.
-Mục đích của phương thức GET là lấy hoặc truy vấn dữ liệu từ một tài nguyên mà không thay đổi trạng thái của nó.
-Ví dụ: Khi bạn gọi một API GET để lấy danh sách người dùng, server sẽ trả về một danh sách các đối tượng người dùng mà không thay đổi bất kỳ dữ liệu nào trên server.
 Code
-Demo
+```
+<?php
 
-# User story 15: Restful API (POST)
+namespace App\Http\Controllers;
 
-Miêu tả (What it is)
-POST là một trong các phương thức HTTP quan trọng trong RESTful API, chủ yếu dùng để gửi dữ liệu lên server và yêu cầu server thực hiện một hành động nào đó, thường là tạo mới tài nguyên (thêm dữ liệu vào cơ sở dữ liệu).
+use Illuminate\Http\Request;
+use App\Models\Product;
+
+class ProductController extends Controller
+{
+    // READ - Hiển thị danh sách sản phẩm
+    public function index()
+    {
+        $products = Product::all();
+        return view('products.index', compact('products'));
+    }
+
+    // READ - Hiển thị chi tiết sản phẩm
+    public function detail($id)
+    {
+        $product = Product::findOrFail($id);
+        return view('products.detail', compact('product'));
+    }
+
+    // CREATE - Hiển thị form thêm sản phẩm
+    public function create()
+    {
+        return view('products.create');
+    }
+
+    // CREATE - Lưu sản phẩm mới vào DB
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required',
+            'price' => 'required|numeric',
+        ]);
+
+        Product::create($request->all());
+        return redirect()->route('products.index')->with('success', 'Thêm sản phẩm thành công!');
+    }
+
+    // UPDATE - Hiển thị form sửa sản phẩm
+    public function edit($id)
+    {
+        $product = Product::findOrFail($id);
+        return view('products.edit', compact('product'));
+    }
+
+    // UPDATE - Cập nhật sản phẩm trong DB
+    public function update(Request $request, $id)
+    {
+        $product = Product::findOrFail($id);
+        $product->update($request->all());
+        return redirect()->route('products.index')->with('success', 'Cập nhật sản phẩm thành công!');
+    }
+
+    // DELETE - Xóa sản phẩm
+    public function destroy($id)
+    {
+        Product::findOrFail($id)->delete();
+        return redirect()->route('products.index')->with('success', 'Xóa sản phẩm thành công!');
+    }
+}
+```
+# Sprint Meeting 5:
+## User Story 11: Middlewere
+Đây là một phần rất quan trọng để kiểm soát việc truy cập và bảo vệ route (đặc biệt là phần Authentication, phân quyền admin/user, v.v.).
++ app/Http/Middleware/RedirectIfAuthenticated.php
+```
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Providers\RouteServiceProvider;
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
+
+class RedirectIfAuthenticated
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     */
+    public function handle(Request $request, Closure $next, string ...$guards): Response
+    {
+        $guards = empty($guards) ? [null] : $guards;
+
+        foreach ($guards as $guard) {
+            if (Auth::guard($guard)->check()) {
+                return redirect(RouteServiceProvider::HOME);
+            }
+        }
+
+        return $next($request);
+    }
+}
+```
+## User Story 12: Authentication
+Authentication (xác thực người dùng) trong project
+```
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+class AuthController extends Controller
+{
+    // Hiển thị form đăng nhập
+    public function showLogin()
+    {
+        return view('auth.login');
+    }
+
+    // Xử lý đăng nhập
+    public function login(Request $request)
+    {
+        $credentials = $request->only('email', 'password');
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect()->route('home');
+        }
+
+        return back()->withErrors([
+            'email' => 'Sai email hoặc mật khẩu.',
+        ]);
+    }
+
+    // Hiển thị form đăng ký
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
+    // Xử lý đăng ký
+    public function register(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|min:6|confirmed',
+        ]);
+
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+        ]);
+
+        Auth::login($user);
+
+        return redirect()->route('home');
+    }
+
+    // Đăng xuất
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login');
+    }
+}
+```
+Xử lý đăng ký/đăng nhập của wep
+
+## User Story 13: Blade template
+1. Cấu trúc Blade Template trong project
+
+<img width="465" height="289" alt="Screenshot 2025-10-16 at 6 06 43 PM" src="https://github.com/user-attachments/assets/3b9f526f-06c7-4a41-bce4-9577ae8a2de6" />
+
+2. File Layout chính – layouts/app.blade.php
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title')</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.2/dist/alpine.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="flex flex-row">
+        <div class="w-64 h-screen bg-blue-800 sticky top-0 text-white">
+            <div class="p-4 text-center text-xl font-bold">Admin</div>
+            <a href="{{ route('admin/products') }}" class="block p-4 hover:bg-blue-600">
+                <i class="bi bi-house-door-fill"></i> Home
+            </a>
+            <div class="my-4 "></div>
+            <a href="{{ route('logout') }}" class="block p-4 hover:bg-blue-600">
+                <i class="bi bi-box-arrow-in-right"></i> Logout
+            </a>
+        </div>
+        <div class="flex-1 p-8">
+            @yield('contents')
+        </div>
+    </div>
+</body>
+</html>
+```
+3. View kế thừa layout – ví dụ auth/login.blade.php
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet"  href="{{ asset('css/login.css') }}">
+    <title>Login</title>
+</head>
+<body>
+    <section>
+        <div class="box">
+            <h1>Sign In</h1>
+
+            <form action="{{route('login.action')}}" method="post" class="box-log">
+                @csrf
+                <div class="box-log-lbl">
+                    <label for="email">Email</label>
+                    <input type="text" name="email" id="email" required="">
+                </div>
+                
+                <div class="box-log-lbl">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" required="">
+                    @if (session('error'))
+                        <span class="error-message">{{ session('error') }}</span>
+                    @endif
+                </div>
+
+                <div class="box-check">
+                    <div class="checkbox">
+                        <div>
+                            <input type="checkbox" name="remember" id="remember">
+                        </div>
+                        <div>
+                            <label for="remember">Remember me</label>
+                        </div>
+                    </div>
+                    <a href="#">Forget password?</a>
+                </div>
+                <button>Sign In</button>
+                <p>Don't have an account yet? <a href="{{route('register')}}">Sign up</a></p>
+            </form>
+        </div>
+    </section>
+
+   
+</body>
+</html>
+```
+
+Một vài cú pháp Blade quan trọng
+
+<img width="653" height="404" alt="Screenshot 2025-10-16 at 6 09 13 PM" src="https://github.com/user-attachments/assets/50463ca5-3c14-42e0-b890-ec49e2a089e5" />
+
+# Sprint Meeting 7
+ 
+- RESTful API là một kiểu giao tiếp giữa client và server (thường qua HTTP) tuân theo các nguyên tắc REST (Representational State Transfer)
++ Client (frontend, app di động, Postman, v.v.) gửi yêu cầu (request) đến server.
++ Server (Laravel) trả về dữ liệu (response), thường ở dạng JSON.
+```
+// ============================================================
+    // ============== RESTful API (cho SportX app) ================
+    // ============================================================
+
+    public function apiIndex()
+    {
+        return response()->json(Product::orderBy('created_at', 'desc')->get(), 200);
+    }
+
+    public function apiShow($id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        return response()->json($product, 200);
+    }
+
+    public function apiStore(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'image_url' => 'nullable|string', // Nếu bạn upload qua API thì dùng URL
+        ]);
+
+        $product = Product::create($validated);
+        return response()->json($product, 201);
+    }
+
+    public function apiUpdate(Request $request, $id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        $product->update($request->only(['title', 'price', 'image_url']));
+        return response()->json($product, 200);
+    }
+
+    public function apiDestroy($id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return response()->json(['message' => 'Product not found'], 404);
+        }
+
+        $product->delete();
+        return response()->json(['message' => 'Product deleted successfully'], 200);
+    }
+```
+```
+Route::get('/products', [ProductController::class, 'apiIndex']);
+Route::get('/products/{id}', [ProductController::class, 'apiShow']);
+Route::post('/products', [ProductController::class, 'apiStore']);
+Route::put('/products/{id}', [ProductController::class, 'apiUpdate']);
+Route::delete('/products/{id}', [ProductController::class, 'apiDestroy']);
+```
+
+## User Story 14: Restful API (get)
+
+<img width="1675" height="739" alt="Screenshot 2025-10-16 at 6 43 37 PM" src="https://github.com/user-attachments/assets/6ac2f673-a9af-4ba0-8204-e86e852ec3e1" />
+
+## User Story 15: Restful API (Post)
+<img width="1232" height="736" alt="Screenshot 2025-10-16 at 7 38 18 PM" src="https://github.com/user-attachments/assets/245dcc0a-1c20-4667-9015-9c7e5289af4e" />
+
+## User Story 16: Restful API (PUT)
+<img width="1242" height="824" alt="Screenshot 2025-10-16 at 7 40 41 PM" src="https://github.com/user-attachments/assets/a5718433-8fc2-4b3c-b311-87a56ab93b6e" />
+
+## User Story 17: Restful API (DELETE)
+<img width="1246" height="802" alt="Screenshot 2025-10-16 at 7 45 03 PM" src="https://github.com/user-attachments/assets/b786ca0c-52d9-47b5-bbc8-68edeca4da3f" />
